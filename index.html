@@ -1,11 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AshenDepths — Playtest</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -16,17 +21,27 @@ body {
   place-items: center;
   padding: 20px;
 }
+
 main {
   width: 100%;
-  max-width: 700px;
+  max-width: 1100px;
   padding: 40px 25px;
   background: #1b191e;
   border: 1px solid #39323a;
   border-radius: 12px;
   text-align: center;
 }
-h1 { letter-spacing: 5px; font-size: clamp(32px, 8vw, 52px); }
-.subtitle { color: #a69a91; letter-spacing: 3px; }
+
+h1 {
+  letter-spacing: 5px;
+  font-size: clamp(32px, 8vw, 52px);
+}
+
+.subtitle {
+  color: #a69a91;
+  letter-spacing: 3px;
+}
+
 .status {
   display: inline-block;
   margin: 28px 0;
@@ -36,34 +51,142 @@ h1 { letter-spacing: 5px; font-size: clamp(32px, 8vw, 52px); }
   color: #d6b77d;
   font-size: 13px;
 }
-p { color: #bdb5ae; line-height: 1.7; }
+
+p {
+  color: #bdb5ae;
+  line-height: 1.7;
+}
+
 .play {
   display: block;
+  width: 100%;
   max-width: 320px;
   margin: 30px auto;
   padding: 17px;
   background: #554333;
   color: #eee5da;
+  border: 1px solid #78613e;
   border-radius: 7px;
   font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
 }
+
+.play:hover {
+  background: #70563b;
+}
+
 .section {
   margin-top: 35px;
   padding-top: 25px;
   border-top: 1px solid #39323a;
   text-align: left;
 }
-li { color: #aaa19a; line-height: 1.8; }
-footer { margin-top: 35px; color: #777078; font-size: 12px; }
+
+li {
+  color: #aaa19a;
+  line-height: 1.8;
+}
+
+footer {
+  margin-top: 35px;
+  color: #777078;
+  font-size: 12px;
+}
+
+#game-container {
+  display: none;
+  margin-top: 25px;
+}
+
+#game-container.visible {
+  display: block;
+}
+
+.game-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.game-toolbar span {
+  color: #d6b77d;
+  font-size: 13px;
+}
+
+.game-back {
+  padding: 9px 16px;
+  background: #302a2d;
+  color: #e8e1d8;
+  border: 1px solid #51464a;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.game-frame {
+  width: 100%;
+  height: min(72vh, 800px);
+  min-height: 420px;
+  border: 1px solid #51464a;
+  border-radius: 6px;
+  background: #08070a;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 30px 15px;
+  }
+
+  .game-frame {
+    height: 70vh;
+    min-height: 350px;
+  }
+}
 </style>
 </head>
+
 <body>
 <main>
+
   <h1>ASHENDEPTHS</h1>
   <div class="subtitle">DARK FANTASY RPG</div>
-  <div class="status">CLOSED PLAYTEST · IN DEVELOPMENT</div>
-  <p>Исследуй подземелья. Сражайся с чудовищами. Забирай добычу и рискуй всем.</p>
-  <div class="play">СБОРКА ГОТОВИТСЯ</div>
+
+  <div class="status">
+    CLOSED PLAYTEST · IN DEVELOPMENT
+  </div>
+
+  <p>
+    Исследуй подземелья. Сражайся с чудовищами.
+    Забирай добычу и рискуй всем.
+  </p>
+
+  <button class="play" id="play-button" onclick="startGame()">
+    ИГРАТЬ
+  </button>
+
+  <div id="game-container">
+
+    <div class="game-toolbar">
+      <span>ASHENDEPTHS · WEB PLAYTEST</span>
+      <button class="game-back" onclick="closeGame()">
+        Вернуться
+      </button>
+    </div>
+
+    <iframe
+      id="game-frame"
+      class="game-frame"
+      title="AshenDepths"
+      allow="fullscreen; autoplay"
+      allowfullscreen>
+    </iframe>
+
+  </div>
+
   <div class="section">
     <h3>Последние изменения</h3>
     <ul>
@@ -72,11 +195,47 @@ footer { margin-top: 35px; color: #777078; font-size: 12px; }
       <li>Новые противники и игровые механики</li>
     </ul>
   </div>
+
   <div class="section">
     <h3>Управление</h3>
-    <p>Инструкция появится вместе с первой тестовой сборкой.</p>
+    <p>
+      Инструкция появится вместе с первой тестовой сборкой.
+    </p>
   </div>
-  <footer>AshenDepths · Technical Playtest · Version 0.1.0</footer>
+
+  <footer>
+    AshenDepths · Technical Playtest · Version 0.1.0
+  </footer>
+
 </main>
+
+<script>
+function startGame() {
+  const container = document.getElementById("game-container");
+  const frame = document.getElementById("game-frame");
+  const button = document.getElementById("play-button");
+
+  if (!frame.src || frame.src === window.location.href) {
+    frame.src = "./game/index.html";
+  }
+
+  container.classList.add("visible");
+  button.style.display = "none";
+
+  container.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+function closeGame() {
+  const container = document.getElementById("game-container");
+  const button = document.getElementById("play-button");
+
+  container.classList.remove("visible");
+  button.style.display = "block";
+}
+</script>
+
 </body>
 </html>
